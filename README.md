@@ -1,4 +1,9 @@
 # TTT_GHRN
+
+This repository provides a PyTorch implementation that combines the GHRN graph anomaly detection backbone with SADOS-style test-time adaptation. 
+
+## Citation
+
 @inproceedings{xiao2026testtime,
   title     = {Test-Time Graph Anomaly Detection via Shifted Augmentation with Dynamic Objective Scheduling},
   author    = {Xiao, Chunjing and Fan, Ruobing and Zhao, Tian and Zhou, Fan and Tang, Chong and Ma, Ying},
@@ -10,14 +15,14 @@
 
 The repository provides YAML configurations for the following graph anomaly detection datasets:
 
-- Amazon
-- Reddit 
-- Questions
-- T-Finance
-- T-Social
-- Tolokers
-- Weibo
-- YelpChi
+- [Amazon](https://github.com/YingtongDou/CARE-GNN)
+- [Reddit](https://github.com/blacksingular/GHRN) 
+- [Questions](https://github.com/squareRoot3/Rethinking-Anomaly-Detection)
+- [T-Finance](https://github.com/squareRoot3/Rethinking-Anomaly-Detection)
+- [T-Social](https://github.com/zaczeng816/BWGNN)
+- [Tolokers](https://github.com/squareRoot3/Rethinking-Anomaly-Detection)
+- [Weibo](https://github.com/squareRoot3/Rethinking-Anomaly-Detection)
+- [YelpChi](https://github.com/YingtongDou/CARE-GNN)
 
 Dataset splits and preprocessing options are configured in `configs/*.yaml`.
 
