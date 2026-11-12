@@ -4,12 +4,16 @@ This repository provides a PyTorch implementation that combines the GHRN graph a
 
 ## Citation
 
+## Citation
+
+```bibtex
 @inproceedings{xiao2026testtime,
   title     = {Test-Time Graph Anomaly Detection via Shifted Augmentation with Dynamic Objective Scheduling},
   author    = {Xiao, Chunjing and Fan, Ruobing and Zhao, Tian and Zhou, Fan and Tang, Chong and Ma, Ying},
   booktitle = {Advances in Neural Information Processing Systems},
   year      = {2026}
 }
+```
 
 ## Datasets
 
