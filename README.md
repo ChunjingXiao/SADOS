@@ -1,22 +1,17 @@
 # TTT_GHRN
-
-This repository provides a PyTorch implementation that combines the GHRN graph anomaly detection backbone with SADOS-style test-time adaptation. It includes source-domain pretraining, graph structure refinement, test-time adaptation, baseline comparisons, and ablation experiments.
-
-## Method
-
-The pipeline consists of two stages:
-
-1. **Source pretraining and graph refinement.** A BWGNN detector is first trained on source training labels, with model selection based on source validation AUROC. The trained model predicts node probabilities without using target labels. Post-aggregation (PA) subtracts normalized neighbor probabilities from each node's probabilities. Edge scores are computed from the inner product of endpoint PA vectors; low-scoring edges are pruned, and a fresh BWGNN is trained on the refined graph.
-2. **Test-time adaptation.** The GHRN-compatible model exposes both logits and embeddings for SADOS components, including prototype-based reliable sample selection, shifted augmentation, supervised learning, and contrastive learning. The default adaptation mode updates on test nodes.
-
-The source checkpoint stores the pruned graph and a signature of the original graph and split. Adaptation verifies the signature and reloads the saved graph. When `preserve_undirected: true`, reciprocal edges are pruned together.
+@inproceedings{xiao2026testtime,
+  title     = {Test-Time Graph Anomaly Detection via Shifted Augmentation with Dynamic Objective Scheduling},
+  author    = {Xiao, Chunjing and Fan, Ruobing and Zhao, Tian and Zhou, Fan and Tang, Chong and Ma, Ying},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year      = {2026}
+}
 
 ## Datasets
 
 The repository provides YAML configurations for the following graph anomaly detection datasets:
 
 - Amazon
-- Reddit (BWGNN and GCN configurations)
+- Reddit 
 - Questions
 - T-Finance
 - T-Social
@@ -24,7 +19,7 @@ The repository provides YAML configurations for the following graph anomaly dete
 - Weibo
 - YelpChi
 
-`data/raw/amazon.mat` is included. The remaining datasets require their corresponding raw graph files in the paths specified by their configuration files. Dataset splits and preprocessing options are configured in `configs/*.yaml`.
+Dataset splits and preprocessing options are configured in `configs/*.yaml`.
 
 ## Environment
 
@@ -83,5 +78,4 @@ Run the unit checks from the project root:
 ```bash
 python -m unittest discover -s tests -v
 ```
-(https://blacksingular.github.io/papers/www23-GHRN.pdf)
-and [official implementation](https://github.com/blacksingular/GHRN).
+
