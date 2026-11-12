@@ -4,29 +4,6 @@ This project combines the original GHRN graph backbone with the SADOS
 adaptation code from TTT1. The implementation is pure PyTorch and does not
 import the modified implementation in `GHRN_Reddit`.
 
-## Method
-
-Source pretraining has two stages:
-
-1. Fit a baseline BWGNN on source train labels. Select its weights using
-   source validation AUROC.
-2. Predict class probabilities for all nodes without using target labels.
-   Post aggregation (PA) subtracts normalized neighbor probabilities from
-   each node's probabilities. Each edge receives the inner product of its
-   endpoints' PA vectors. Delete the lowest scoring fraction of edges and
-   train a **fresh** BWGNN on this pruned graph. This is the GHRN detector.
-
-The BWGNN encoder uses a Bernstein polynomial filter bank of order
-`model.num_layers`. The head returns both logits and embeddings, so the
-existing SADOS prototype, shifted augmentation, supervised and contrastive
-losses can use it during test time adaptation.
-
-The pruned graph and original graph/split signature are saved in the GHRN
-checkpoint. Adaptation checks that signature and reloads exactly the saved
-graph. With `preserve_undirected: true`, reciprocal edges are removed
-together. This is an implementation choice for TTT1's undirected graph
-loader; it differs slightly from counting each directed edge independently.
-
 ## Setup
 
 Python 3.10+ and a PyTorch build suitable for your GPU are recommended:
